@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="Abdelrahman Hassan — Software Engineering student and backend developer.">
+  <title>Abdelrahman Hassan | Software Engineer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#f5f6f2; --surface:#fff; --surface-2:#edf0e9; --text:#17221e;
+      --muted:#66736c; --line:#dce2da; --accent:#176b52; --accent-2:#d5a545;
+      --nav:rgba(245,246,242,.88); --shadow:0 18px 50px rgba(27,45,36,.08);
+    }
+    html[data-theme="dark"] {
+      color-scheme:dark;
+      --bg:#101713; --surface:#18221c; --surface-2:#202d25; --text:#edf3ee;
+      --muted:#a5b3aa; --line:#304037; --accent:#75c5a4; --accent-2:#e1b85e;
+      --nav:rgba(16,23,19,.88); --shadow:0 18px 50px rgba(0,0,0,.24);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.7;transition:background .25s,color .25s}
+    a{color:inherit}
+    .site-nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-inner{min-height:72px}
+    .brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.05em;text-decoration:none;font-size:1.15rem;white-space:nowrap}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:1.35rem}
+    .nav-links a{font-size:.9rem;color:var(--muted);text-decoration:none;font-weight:600;transition:color .2s}
+    .nav-links a:hover{color:var(--accent)}
+    .tool-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:.52rem .85rem;font-size:.84rem;font-weight:700;white-space:nowrap}
+    .tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .hero{position:relative;overflow:hidden;padding:clamp(5rem,10vw,9rem) 0 6rem;background:var(--surface)}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-150px;top:-240px;background:radial-gradient(circle,rgba(23,107,82,.16),transparent 68%);pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--accent)}
+    h1,h2,h3,h4{font-family:Manrope,sans-serif;letter-spacing:-.045em}
+    h1{font-size:clamp(3.2rem,8vw,6.8rem);line-height:.98;font-weight:800;max-width:900px;margin:1.4rem 0}
+    .hero .lead{max-width:650px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.3rem)}
+    .accent-text{color:var(--accent)}
+    .btn-main{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:999px;padding:.85rem 1.3rem;font-weight:700}
+    .btn-main:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+    .btn-quiet{border:1px solid var(--line);border-radius:999px;padding:.85rem 1.3rem;color:var(--text);font-weight:700}
+    .btn-quiet:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin-top:3rem;color:var(--muted);font-size:.9rem}
+    .hero-meta strong{color:var(--text);font-weight:700}
+    main{max-width:1120px!important}
+    section{padding:5.5rem 0;border-bottom:1px solid var(--line)}
+    .section-kicker{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin:.45rem 0 2.2rem}
+    .intro{font-size:1.1rem;color:var(--muted);max-width:760px}
+    .photo-slot{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);box-shadow:var(--shadow)}
+    .photo-slot img{width:100%;height:100%;object-fit:cover}
+    .photo-slot.empty{display:grid;place-items:center;text-align:center;padding:1rem;color:var(--muted);border:1px dashed var(--muted)}
+    .photo-slot.empty img{display:none}
+    .project{padding:2rem 0;border-top:1px solid var(--line)}
+    .project:first-of-type{border-top:0}
+    .project h3{font-size:1.65rem;font-weight:800}
+    .project .tagline{color:var(--accent);font-weight:700}
+    .project p,.project li{color:var(--muted)}
+    .project h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin:1.4rem 0 .6rem;color:var(--text)}
+    .project-image{aspect-ratio:16/10;border-radius:15px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+    .project-image img{width:100%;height:100%;object-fit:cover}
+    .project-image.empty{display:grid;place-items:center;color:var(--muted);border:1px dashed var(--muted)}
+    .project-image.empty img{display:none}
+    .pill-list{display:flex;flex-wrap:wrap;gap:.55rem}
+    .pill{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.48rem .85rem;font-size:.88rem;font-weight:600;color:var(--text)}
+    .info-card{height:100%;padding:1.5rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+    .info-card h3{font-size:1rem;font-weight:800;letter-spacing:0;margin-bottom:1rem}
+    .timeline-item{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;padding:1.35rem 0;border-top:1px solid var(--line)}
+    .timeline-date{color:var(--accent);font-weight:800;font-size:.9rem}
+    .timeline-item h3{font-size:1.1rem;font-weight:800;margin:0 0 .35rem;letter-spacing:-.02em}
+    .timeline-item p{margin:0;color:var(--muted)}
+    .magic-panel{padding:2rem;border-radius:20px;background:var(--surface-2);border:1px solid var(--line)}
+    #secret{background:var(--accent);color:white;border-radius:16px}
+    #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+    .contact-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(1.5rem,4vw,3rem);box-shadow:var(--shadow)}
+    .contact-links{display:flex;flex-wrap:wrap;gap:.7rem}
+    .contact-link{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.7rem 1rem;font-weight:700}
+    .contact-link:hover{border-color:var(--accent);color:var(--accent)}
+    footer{padding:2rem 0;color:var(--muted);font-size:.85rem}
+    @media(max-width:850px){.nav-inner{padding-top:.8rem;padding-bottom:.8rem}.nav-links{order:3;width:100%;overflow-x:auto;padding:.35rem 0}.nav-actions{margin-left:auto}.hero{padding-top:4.5rem}}
+    @media(max-width:575px){section{padding:4rem 0}.timeline-item{grid-template-columns:1fr;gap:.25rem}.hero-meta{margin-top:2rem}.tool-btn{padding:.45rem .7rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner d-flex align-items-center flex-wrap gap-3">
+      <a class="brand me-auto" href="#top">A<span>.</span>H</a>
+      <div class="nav-links">
+        <a href="#about" data-i18n="navAbout">About</a><a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a><a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#education" data-i18n="navEducation">Education</a><a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+      <div class="nav-actions d-flex gap-2">
+        <button class="tool-btn" id="langToggle" type="button" aria-label="Switch language">RU / EN</button>
+        <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"><span id="themeIcon">☾</span> <span data-i18n="theme">Dark</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <span class="eyebrow" data-i18n="heroEyebrow">Software engineering · Backend development</span>
+      <h1>Abdelrahman<br><span class="accent-text">Hassan.</span></h1>
+      <p class="lead" data-i18n="heroLead">Software Engineering student at Saint Petersburg State University, building useful products with Python and Django.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-main" href="#projects" data-i18n="heroProjects">Explore my work ↘</a>
+        <a class="btn btn-quiet" href="#contact" data-i18n="heroContact">Get in touch</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong data-i18n="based">Based in</strong> · Saint Petersburg, Russia</span>
+        <span><strong data-i18n="focus">Focus</strong> · Python / Backend</span>
+        <span><strong data-i18n="origin">Originally from</strong> · Egypt</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-3">
+    <section id="about">
+      <div class="section-kicker" data-i18n="aboutKicker">A little about me</div><h2 data-i18n="aboutTitle">Curious by nature. Methodical by design.</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <p class="intro" data-i18n="aboutP1">I’m Abdelrahman, from Egypt. My university life didn’t start with code: I completed my first year of Veterinary Medicine at Cairo University before discovering that software was where I wanted to build my future.</p>
+          <p data-i18n="aboutP2">I received a Russian government scholarship, studied Russian, completed my first year of Software Engineering at Samara State Technical University, and then transferred to Saint Petersburg State University.</p>
+          <p data-i18n="aboutP3">I enjoy turning repetitive work into simple tools. One example is a Telegram bot I built to help my father process information from hundreds of Word documents.</p>
+        </div>
+        <div class="col-lg-4"><figure class="photo-slot mb-0" id="aboutPhoto"><img src="images/me.jpg" alt="Abdelrahman Hassan" onerror="this.parentElement.classList.add('empty');this.parentElement.textContent='Add your photo: images/me.jpg'"></figure></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-kicker" data-i18n="projectsKicker">Selected work</div><h2 data-i18n="projectsTitle">Things I’ve built.</h2>
+      <article class="project">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6"><figure class="project-image mb-0"><img src="images/store.jpg" alt="EABL Store screenshot" onerror="this.parentElement.classList.add('empty');this.parentElement.textContent='Add image: images/store.jpg'"></figure></div>
+          <div class="col-md-6"><h3>EABL Store</h3><p class="tagline" data-i18n="storeTag">Multilingual online shop</p>
+            <p data-i18n="storeDesc">A Django e-commerce project where customers browse products, view details, and place orders with a pickup location or an Egyptian governorate.</p>
+            <h4 data-i18n="highlights">Highlights</h4><ul>
+              <li data-i18n="storeLi1">Product inventory, availability, pricing and multiple photos</li><li data-i18n="storeLi2">Customer accounts with a custom user model</li><li data-i18n="storeLi3">Product comments and session-based ordering</li><li data-i18n="storeLi4">Cloudinary image hosting</li>
+            </ul><h4 data-i18n="builtWith">Built with</h4><p>Django · SQLite · Cloudinary</p>
+            <a class="contact-link" href="https://abdelrahmanhassan.pythonanywhere.com" target="_blank" rel="noreferrer" data-i18n="liveDemo">Live store ↗</a>
+            <a class="contact-link" href="https://github.com/AbdelrahmanHassan-dev/ezzat-store" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-4"><figure class="project-image mb-0"><img src="images/bot.jpg" alt="Telegram bot screenshot" onerror="this.parentElement.classList.add('empty');this.parentElement.textContent='Add image: images/bot.jpg'"></figure></div>
+          <div class="col-md-8"><h3>Supply Order Extractor</h3><p class="tagline" data-i18n="botTag">A Telegram bot for a real business workflow</p>
+            <p data-i18n="botDesc">My father used to copy details from around 200 Word files every month. I built a bot that extracts the information and collects it in one formatted Excel report.</p>
+            <h4 data-i18n="highlights">Highlights</h4><ul><li data-i18n="botLi1">Extracts order number, date, company, description and department</li><li data-i18n="botLi2">Calculates and collects total amounts</li><li data-i18n="botLi3">Creates a formatted Excel report with Arabic columns</li><li data-i18n="botLi4">Accessible through Telegram</li></ul>
+            <h4 data-i18n="builtWith">Built with</h4><p>Python · pandas · openpyxl · Telegram Bot API</p>
+            <a class="contact-link" href="https://t.me/abdelrahman_helper_bot" target="_blank" rel="noreferrer" data-i18n="tryBot">Try the bot ↗</a>
+            <a class="contact-link" href="https://github.com/AbdelrahmanMohamed2006/telegram_extractor" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="row g-4 align-items-center"><div class="col-md-8"><h3>Django E-Library</h3><p class="tagline" data-i18n="libraryTag">A catalogue for technical books</p>
+          <p data-i18n="libraryDesc">A library system where readers can discover books, authors and categories, manage favourites and track their reading status.</p>
+          <h4 data-i18n="highlights">Highlights</h4><ul><li data-i18n="libraryLi1">Create, edit and delete books, authors and categories</li><li data-i18n="libraryLi2">Search implemented with Django Q objects</li><li data-i18n="libraryLi3">Authentication, profiles, favourites and ratings</li><li data-i18n="libraryLi4">Custom permissions and Jazzmin admin interface</li></ul>
+          <h4 data-i18n="builtWith">Built with</h4><p>Django 5.1 · Python 3.12 · SQLite</p>
+          <a class="contact-link" href="https://github.com/AbdelrahmanHassan-dev/Django-E-Library" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div></div>
+      </article>
+      <article class="project">
+        <h3>Personal Expense Management</h3><p class="tagline" data-i18n="expenseTag">Spending analysis and PDF reports</p>
+        <p data-i18n="expenseDesc">A Python application that records daily expenses, analyses monthly spending, detects unusually high expenses and generates PDF reports. It also converts Russian roubles to Egyptian pounds.</p>
+        <h4 data-i18n="builtWith">Built with</h4><p>Python · Requests · BeautifulSoup · fpdf2 · CSV</p>
+        <a class="contact-link" href="https://youtu.be/JPDN5npJKwI" target="_blank" rel="noreferrer" data-i18n="watchDemo">Watch demo ↗</a>
+        <a class="contact-link" href="https://github.com/AbdelrahmanHassan-dev/Personal-Expense-Management-System" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </article>
+      <article class="project">
+        <h3>Telegram Group Digest</h3><p class="tagline" data-i18n="digestTag">Twice-daily summaries in Arabic</p>
+        <p data-i18n="digestDesc">An automated workflow that collects Telegram group messages, stores them in a spreadsheet, summarizes them with GigaChat and delivers concise Arabic digests twice a day.</p>
+        <h4 data-i18n="builtWith">Built with</h4><p>Telegram Bots · Google Apps Script · n8n · GigaChat</p>
+      </article>
+      <p class="pt-3 border-top" style="border-color:var(--line)!important"><strong data-i18n="alsoBuilt">Also built:</strong> <span data-i18n="payroll">a desktop payroll and attendance application with Python and Tkinter (2023).</span></p>
+    </section>
+
+    <section id="skills">
+      <div class="section-kicker" data-i18n="skillsKicker">My toolkit</div><h2 data-i18n="skillsTitle">Skills &amp; training.</h2>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="info-card"><h3 data-i18n="backend">Backend &amp; programming</h3><div class="pill-list"><span class="pill">Python</span><span class="pill">Django</span><span class="pill">DRF</span><span class="pill">FastAPI</span><span class="pill">SQLAlchemy</span></div></div></div>
+        <div class="col-md-4"><div class="info-card"><h3 data-i18n="dataTools">Data &amp; tools</h3><div class="pill-list"><span class="pill">PostgreSQL</span><span class="pill">SQLite</span><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">Linux</span></div></div></div>
+        <div class="col-md-4"><div class="info-card"><h3 data-i18n="certLang">Certificates &amp; languages</h3><p class="mb-2">CS50 Python (Harvard) · ITI Python · MahaTech Python · McKinsey Soft Skills</p><p class="mb-0" data-i18n="languages">Arabic (native), English (B2), Russian</p></div></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-kicker" data-i18n="experienceKicker">What I’ve done</div><h2 data-i18n="experienceTitle">Experience.</h2>
+      <div class="timeline-item"><div class="timeline-date">2026</div><div><h3 data-i18n="exp1Title">English Teacher · CheeseCake School</h3><p data-i18n="exp1Desc">Online English lessons for children and adults, from A2 towards B2.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2026</div><div><h3 data-i18n="exp2Title">Teacher &amp; Workshop Instructor · Magic English, Samara</h3><p data-i18n="exp2Desc">Speaking classes and workshops for students aged 8–16, including a presentation about Egypt.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2023 – 2025</div><div><h3 data-i18n="exp3Title">Physics Tutor · Cairo</h3><p data-i18n="exp3Desc">High-school physics tutoring, first at a learning centre and later online from Russia.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2022 – 2023</div><div><h3 data-i18n="exp4Title">Private English Tutor · Cairo</h3><p data-i18n="exp4Desc">Private lessons focused on grammar, vocabulary and speaking.</p></div></div>
+    </section>
+
+    <section id="education">
+      <div class="section-kicker" data-i18n="educationKicker">The learning path</div><h2 data-i18n="educationTitle">Education.</h2>
+      <div class="timeline-item"><div class="timeline-date">2026 – present</div><div><h3 data-i18n="edu1Title">Saint Petersburg State University</h3><p data-i18n="edu1Desc">Software Engineering · Bachelor’s degree.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2025 – 2026</div><div><h3 data-i18n="edu2Title">Samara State Technical University</h3><p data-i18n="edu2Desc">Software Engineering · First year completed · GPA 4.71 / 5.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2024 – 2025</div><div><h3 data-i18n="edu3Title">Preparatory Faculty · SamGTU</h3><p data-i18n="edu3Desc">Russian language and STEM subjects.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date">2023 – 2024</div><div><h3 data-i18n="edu4Title">Cairo University</h3><p data-i18n="edu4Desc">First year of Veterinary Medicine.</p></div></div>
+      <div class="timeline-item"><div class="timeline-date" data-i18n="awardDate">Award</div><div><h3 data-i18n="awardTitle">Russian Government Scholarship · 2024</h3><p data-i18n="awardDesc">Participation diploma, regional competitive programming championship (product programming, June 2026).</p></div></div>
+    </section>
+
+    <section id="magic-zone">
+      <div class="section-kicker" data-i18n="bonusKicker">A little extra</div><h2 data-i18n="bonusTitle">The secret corner.</h2>
+      <div class="magic-panel"><p data-i18n="bonusDesc">Sign in with Yandex to unlock a hidden message.</p>
+        <button id="magic" class="btn btn-main" data-i18n="signIn">Sign in with Yandex</button><p id="status" class="mt-3 mb-0" role="status"></p>
+        <div id="secret" class="p-4 mt-3" hidden><h3 id="hello" data-i18n="unlocked">You unlocked it!</h3><p data-i18n="secretText">Thanks for exploring my portfolio. Keep building cool things.</p><button id="again" class="btn btn-light btn-sm" data-i18n="fireworks">Launch fireworks again</button></div>
+      </div>
+    </section>
+
+    <section class="pb-0" id="gym">
+      <div class="section-kicker" data-i18n="outsideKicker">Outside the screen</div><h2 data-i18n="outsideTitle">Consistency matters.</h2>
+      <div class="row g-4 align-items-center"><div class="col-md-7"><p class="intro" data-i18n="gymDesc">Away from the screen, you’ll find me in the gym. Training keeps me consistent and patient — qualities I try to bring into my work too.</p></div><div class="col-md-5"><figure class="photo-slot mb-0" style="aspect-ratio:16/9"><img src="images/gym.jpg" alt="Gym" onerror="this.parentElement.classList.add('empty');this.parentElement.textContent='Add image: images/gym.jpg'"></figure></div></div>
+    </section>
+
+    <section id="contact" class="border-0">
+      <div class="contact-panel"><div class="section-kicker" data-i18n="contactKicker">Let’s connect</div><h2 class="mb-3" data-i18n="contactTitle">Have a project or an idea?</h2>
+        <p class="intro mb-4" data-i18n="contactDesc">I’m open to conversations about backend development, interesting projects, and opportunities to learn and contribute.</p>
+        <div class="contact-links"><a class="btn btn-main" href="mailto:abdelrahmanxmohamed@gmail.com" data-i18n="emailMe">Email me ↗</a><a class="contact-link" href="https://t.me/Iam_Abdelrahman" target="_blank" rel="noreferrer">Telegram ↗</a><a class="contact-link" href="https://github.com/AbdelrahmanHassan-dev" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        <p class="mt-3 mb-0 text-secondary">abdelrahmanxmohamed@gmail.com</p>
+      </div>
+    </section>
+  </main>
+  <footer class="container text-center">© 2026 Abdelrahman Hassan <span data-i18n="rights">· Built with care.</span></footer>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <script>
+    // Paste your Yandex OAuth Client ID from https://oauth.yandex.ru
+    const CLIENT_ID = "PASTE_YOUR_CLIENT_ID";
+    const REDIRECT_URI = location.origin + location.pathname;
+    const $ = id => document.getElementById(id);
+
+    const translations = {
+      en: {
+        navAbout:"About",navProjects:"Projects",navSkills:"Skills",navExperience:"Experience",navEducation:"Education",navContact:"Contact",
+        theme:"Dark",heroEyebrow:"Software engineering · Backend development",
+        heroLead:"Software Engineering student at Saint Petersburg State University, building useful products with Python and Django.",
+        heroProjects:"Explore my work ↘",heroContact:"Get in touch",based:"Based in",focus:"Focus",origin:"Originally from",
+        aboutKicker:"A little about me",aboutTitle:"Curious by nature. Methodical by design.",
+        aboutP1:"I’m Abdelrahman, from Egypt. My university life didn’t start with code: I completed my first year of Veterinary Medicine at Cairo University before discovering that software was where I wanted to build my future.",
+        aboutP2:"I received a Russian government scholarship, studied Russian, completed my first year of Software Engineering at Samara State Technical University, and then transferred to Saint Petersburg State University.",
+        aboutP3:"I enjoy turning repetitive work into simple tools. One example is a Telegram bot I built to help my father process information from hundreds of Word documents.",
+        projectsKicker:"Selected work",projectsTitle:"Things I’ve built.",storeTag:"Multilingual online shop",
+        storeDesc:"A Django e-commerce project where customers browse products, view details, and place orders with a pickup location or an Egyptian governorate.",
+        highlights:"Highlights",storeLi1:"Product inventory, availability, pricing and multiple photos",storeLi2:"Customer accounts with a custom user model",storeLi3:"Product comments and session-based ordering",storeLi4:"Cloudinary image hosting",builtWith:"Built with",liveDemo:"Live store ↗",
+        botTag:"A Telegram bot for a real business workflow",botDesc:"My father used to copy details from around 200 Word files every month. I built a bot that extracts the information and collects it in one formatted Excel report.",
+        botLi1:"Extracts order number, date, company, description and department",botLi2:"Calculates and collects total amounts",botLi3:"Creates a formatted Excel report with Arabic columns",botLi4:"Accessible through Telegram",tryBot:"Try the bot ↗",
+        libraryTag:"A catalogue for technical books",libraryDesc:"A library system where readers can discover books, authors and categories, manage favourites and track their reading status.",
+        libraryLi1:"Create, edit and delete books, authors and categories",libraryLi2:"Search implemented with Django Q objects",libraryLi3:"Authentication, profiles, favourites and ratings",libraryLi4:"Custom permissions and Jazzmin admin interface",
+        expenseTag:"Spending analysis and PDF reports",expenseDesc:"A Python application that records daily expenses, analyses monthly spending, detects unusually high expenses and generates PDF reports. It also converts Russian roubles to Egyptian pounds.",
+        watchDemo:"Watch demo ↗",digestTag:"Twice-daily summaries in Arabic",digestDesc:"An automated workflow that collects Telegram group messages, stores them in a spreadsheet, summarizes them with GigaChat and delivers concise Arabic digests twice a day.",
+        alsoBuilt:"Also built:",payroll:"a desktop payroll and attendance application with Python and Tkinter (2023).",
+        skillsKicker:"My toolkit",skillsTitle:"Skills & training.",backend:"Backend & programming",dataTools:"Data & tools",certLang:"Certificates & languages",languages:"Arabic (native), English (B2), Russian",
+        experienceKicker:"What I’ve done",experienceTitle:"Experience.",exp1Title:"English Teacher · CheeseCake School",exp1Desc:"Online English lessons for children and adults, from A2 towards B2.",
+        exp2Title:"Teacher & Workshop Instructor · Magic English, Samara",exp2Desc:"Speaking classes and workshops for students aged 8–16, including a presentation about Egypt.",
+        exp3Title:"Physics Tutor · Cairo",exp3Desc:"High-school physics tutoring, first at a learning centre and later online from Russia.",
+        exp4Title:"Private English Tutor · Cairo",exp4Desc:"Private lessons focused on grammar, vocabulary and speaking.",
+        educationKicker:"The learning path",educationTitle:"Education.",edu1Title:"Saint Petersburg State University",edu1Desc:"Software Engineering · Bachelor’s degree.",
+        edu2Title:"Samara State Technical University",edu2Desc:"Software Engineering · First year completed · GPA 4.71 / 5.",
+        edu3Title:"Preparatory Faculty · SamGTU",edu3Desc:"Russian language and STEM subjects.",edu4Title:"Cairo University",edu4Desc:"First year of Veterinary Medicine.",
+        awardDate:"Award",awardTitle:"Russian Government Scholarship · 2024",awardDesc:"Participation diploma, regional competitive programming championship (product programming, June 2026).",
+        bonusKicker:"A little extra",bonusTitle:"The secret corner.",bonusDesc:"Sign in with Yandex to unlock a hidden message.",signIn:"Sign in with Yandex",unlocked:"You unlocked it!",secretText:"Thanks for exploring my portfolio. Keep building cool things.",fireworks:"Launch fireworks again",
+        outsideKicker:"Outside the screen",outsideTitle:"Consistency matters.",gymDesc:"Away from the screen, you’ll find me in the gym. Training keeps me consistent and patient — qualities I try to bring into my work too.",
+        contactKicker:"Let’s connect",contactTitle:"Have a project or an idea?",contactDesc:"I’m open to conversations about backend development, interesting projects, and opportunities to learn and contribute.",emailMe:"Email me ↗",rights:"· Built with care."
+      },
+      ru: {
+        navAbout:"Обо мне",navProjects:"Проекты",navSkills:"Навыки",navExperience:"Опыт",navEducation:"Образование",navContact:"Контакты",
+        theme:"Светлая тема",heroEyebrow:"Разработка ПО · Backend-разработка",
+        heroLead:"Студент направления «Программная инженерия» Санкт-Петербургского государственного университета. Создаю полезные продукты на Python и Django.",
+        heroProjects:"Мои проекты ↘",heroContact:"Связаться",based:"Живу в",focus:"Основное направление",origin:"Родом из",
+        aboutKicker:"Немного обо мне",aboutTitle:"Любознательность в основе. Системность в работе.",
+        aboutP1:"Меня зовут Абдельрахман, я из Египта. Мой университетский путь начался не с программирования: я окончил первый курс ветеринарной медицины в Каирском университете, прежде чем понял, что хочу связать будущее с разработкой ПО.",
+        aboutP2:"Я получил российскую государственную стипендию, изучал русский язык, окончил первый курс программной инженерии в Самарском государственном техническом университете, а затем перевёлся в Санкт-Петербургский государственный университет.",
+        aboutP3:"Мне нравится превращать рутинные задачи в простые инструменты. Например, я разработал Telegram-бота, который помогает моему отцу обрабатывать данные из сотен документов Word.",
+        projectsKicker:"Избранные работы",projectsTitle:"Что я разработал.",storeTag:"Многоязычный интернет-магазин",
+        storeDesc:"Интернет-магазин на Django: покупатели могут просматривать товары, изучать их описание и оформлять заказы с выбором пункта самовывоза или египетской провинции.",
+        highlights:"Основные возможности",storeLi1:"Каталог товаров, остатки, доступность, цены и несколько фотографий",storeLi2:"Аккаунты покупателей с собственной моделью пользователя",storeLi3:"Комментарии к товарам и оформление заказов через сессию",storeLi4:"Хранение изображений в Cloudinary",builtWith:"Технологии",liveDemo:"Открыть магазин ↗",
+        botTag:"Telegram-бот для реального рабочего процесса",botDesc:"Раньше мой отец вручную переносил данные примерно из 200 файлов Word каждый месяц. Я создал бота, который извлекает нужную информацию и собирает её в один оформленный Excel-отчёт.",
+        botLi1:"Извлекает номер и дату заказа, компанию, описание и отдел",botLi2:"Собирает и рассчитывает итоговые суммы",botLi3:"Создаёт Excel-отчёт с колонками на арабском языке",botLi4:"Работает через Telegram",tryBot:"Открыть бота ↗",
+        libraryTag:"Каталог технической литературы",libraryDesc:"Библиотечная система, в которой читатели могут находить книги, авторов и категории, добавлять избранное и отслеживать статус чтения.",
+        libraryLi1:"Создание, редактирование и удаление книг, авторов и категорий",libraryLi2:"Поиск реализован с помощью Django Q objects",libraryLi3:"Регистрация, авторизация, профили, избранное и оценки",libraryLi4:"Собственные разрешения и интерфейс администрирования Jazzmin",
+        expenseTag:"Анализ расходов и PDF-отчёты",expenseDesc:"Приложение на Python для учёта ежедневных расходов, анализа трат по месяцам, выявления необычно крупных расходов и создания PDF-отчётов. Также конвертирует российские рубли в египетские фунты.",
+        watchDemo:"Смотреть демонстрацию ↗",digestTag:"Два кратких резюме в день на арабском",digestDesc:"Автоматизированный процесс собирает сообщения из группы Telegram, сохраняет их в таблицу, обрабатывает с помощью GigaChat и дважды в день отправляет краткое резюме на арабском языке.",
+        alsoBuilt:"Также разработал:",payroll:"настольное приложение для расчёта зарплаты и учёта посещаемости на Python и Tkinter (2023).",
+        skillsKicker:"Мой инструментарий",skillsTitle:"Навыки и обучение.",backend:"Backend и программирование",dataTools:"Данные и инструменты",certLang:"Сертификаты и языки",languages:"Арабский (родной), английский (B2), русский",
+        experienceKicker:"Практический опыт",experienceTitle:"Опыт работы.",exp1Title:"Преподаватель английского · CheeseCake School",exp1Desc:"Онлайн-занятия английским языком для детей и взрослых: от уровня A2 до B2.",
+        exp2Title:"Преподаватель и ведущий мастер-классов · Magic English, Самара",exp2Desc:"Разговорные занятия и мастер-классы для учеников 8–16 лет, включая презентацию о Египте.",
+        exp3Title:"Репетитор по физике · Каир",exp3Desc:"Подготовка школьников по физике: сначала в учебном центре, затем онлайн из России.",
+        exp4Title:"Частный преподаватель английского · Каир",exp4Desc:"Индивидуальные занятия по грамматике, лексике и разговорной практике.",
+        educationKicker:"Образовательный путь",educationTitle:"Образование.",edu1Title:"Санкт-Петербургский государственный университет",edu1Desc:"Программная инженерия · Бакалавриат.",
+        edu2Title:"Самарский государственный технический университет",edu2Desc:"Программная инженерия · Первый курс окончен · Средний балл 4,71 / 5.",
+        edu3Title:"Подготовительный факультет · СамГТУ",edu3Desc:"Русский язык и естественно-научные дисциплины.",edu4Title:"Каирский университет",edu4Desc:"Первый курс ветеринарной медицины.",
+        awardDate:"Награда",awardTitle:"Государственная стипендия Российской Федерации · 2024",awardDesc:"Диплом участника регионального чемпионата по программированию (продуктовое программирование, июнь 2026).",
+        bonusKicker:"Небольшой бонус",bonusTitle:"Секретный раздел.",bonusDesc:"Войдите через Яндекс, чтобы открыть скрытое сообщение.",signIn:"Войти через Яндекс",unlocked:"Получилось!",secretText:"Спасибо, что посмотрели моё портфолио. Продолжайте создавать интересные вещи.",fireworks:"Запустить фейерверк ещё раз",
+        outsideKicker:"За пределами экрана",outsideTitle:"Последовательность важна.",gymDesc:"В свободное от компьютера время я хожу в спортзал. Тренировки помогают развивать дисциплину и терпение — качества, которые я стараюсь применять и в работе.",
+        contactKicker:"Будем на связи",contactTitle:"Есть проект или идея?",contactDesc:"Буду рад обсудить backend-разработку, интересные проекты и возможности учиться и приносить пользу.",emailMe:"Написать мне ↗",rights:"· Сделано с вниманием к деталям."
+      }
+    };
+
+    let currentLang = localStorage.getItem("portfolio-language") || "en";
+    let currentTheme = localStorage.getItem("portfolio-theme") || "light";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      $("langToggle").textContent = lang === "en" ? "RU / EN" : "EN / RU";
+      $("langToggle").setAttribute("aria-label", lang === "en" ? "Переключить на русский" : "Switch to English");
+      localStorage.setItem("portfolio-language", lang);
+    }
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.dataset.theme = theme;
+      $("themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+      const label = translations[currentLang].theme;
+      document.querySelector('[data-i18n="theme"]').textContent = label;
+      $("themeToggle").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      localStorage.setItem("portfolio-theme", theme);
+    }
+    $("langToggle").addEventListener("click", () => applyLanguage(currentLang === "en" ? "ru" : "en"));
+    $("themeToggle").addEventListener("click", () => applyTheme(currentTheme === "light" ? "dark" : "light"));
+    applyLanguage(currentLang);
+    applyTheme(currentTheme);
+
+    $("magic").onclick = () => {
+      if (CLIENT_ID.startsWith("PASTE")) {
+        $("status").textContent = currentLang === "ru" ? "Сначала добавьте Client ID Яндекса в index.html." : "Add your Yandex Client ID in index.html first.";
+        return;
+      }
+      const state = crypto.randomUUID();
+      sessionStorage.setItem("state", state);
+      location.href = "https://oauth.yandex.ru/authorize?" + new URLSearchParams({
+        response_type: "token", client_id: CLIENT_ID, redirect_uri: REDIRECT_URI, state
+      });
+    };
+
+    function fireworks() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = $("sky"), x = c.getContext("2d");
+      c.width = innerWidth; c.height = innerHeight;
+      const dots = [];
+      for (let b = 0; b < 5; b++) {
+        const px = Math.random() * c.width, py = Math.random() * c.height * .6;
+        for (let i = 0; i < 60; i++) {
+          const a = Math.random() * 6.28, s = Math.random() * 6 + 1;
+          dots.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,color:`hsl(${b*72},90%,50%)`});
+        }
+      }
+      let frame = 0;
+      (function draw() {
+        x.clearRect(0,0,c.width,c.height);
+        if (++frame > 100) return;
+        x.globalAlpha = 1 - frame/100;
+        for (const d of dots) { d.x+=d.vx; d.y+=d.vy; d.vy+=.08; x.fillStyle=d.color; x.fillRect(d.x,d.y,4,4); }
+        requestAnimationFrame(draw);
+      })();
+    }
+    $("again").onclick = fireworks;
+
+    async function finishLogin() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const token = params.get("access_token");
+      if (!token) {
+        if (params.get("error")) $("status").textContent = currentLang === "ru" ? "Вход отменён. Нажмите кнопку, чтобы попробовать снова." : "Sign-in was cancelled. Press the button to try again.";
+        return;
+      }
+      history.replaceState(null, "", REDIRECT_URI);
+      if (params.get("state") !== sessionStorage.getItem("state")) {
+        $("status").textContent = currentLang === "ru" ? "Проверка входа не пройдена. Попробуйте ещё раз." : "Sign-in check failed. Please try again.";
+        return;
+      }
+      $("magic").hidden = true; $("secret").hidden = false; $("secret").scrollIntoView(); fireworks();
+      try {
+        const res = await fetch("https://login.yandex.ru/info?format=json&oauth_token=" + encodeURIComponent(token));
+        if (!res.ok) throw new Error(res.status);
+        const user = await res.json();
+        $("hello").textContent = (currentLang === "ru" ? "Добро пожаловать, " : "Welcome, ") + (user.first_name || user.login) + "! ✨";
+      } catch (e) { console.error("Could not load the Yandex profile:", e); }
+    }
+    finishLogin();
+  </script>
+</body>
+</html>
